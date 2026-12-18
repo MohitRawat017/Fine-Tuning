@@ -21,9 +21,8 @@ model) to turn natural-language voice queries into **structured tool calls** —
 ## The Dataset
 
 The committed `functiongemma_dataset.jsonl` has 520 examples covering 4
-categories and 13 tools. The source generator is seeded, but a **known issue**
-means it currently emits 523 rows (41 entries each for `send_email`,
-`get_tasks`, and `read_emails`); see the note below the two-dataset table.
+categories and 13 tools (40 per tool). The seeded generator and
+`fix_dataset.py` reproduce the committed files exactly.
 
 | Category | Tools |
 |---|---|
@@ -51,11 +50,7 @@ python generate_dataset.py      # → functiongemma_dataset_original.jsonl (+ .j
 python fix_dataset.py           # → functiongemma_dataset.jsonl (canonical)
 ```
 
-> **Known generator issue:** running both commands today produces 523 rows, not
-the 520 in the committed canonical file. The committed file is the dataset
-`train.py` reads; regenerate only if you intend to accept the 523-row version.
-The generated `functiongemma_dataset_original.json` is not listed in
-the repo's existing files and is untracked.
+> **Reproducibility:** running both commands emits 520 rows (40 per tool) and reproduces the committed files byte-for-byte. The generated `functiongemma_dataset_original.json` is an untracked convenience copy of the raw JSON output; `train.py` reads the canonical `.jsonl` only.
 
 ---
 

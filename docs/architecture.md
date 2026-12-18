@@ -50,7 +50,7 @@ generate_dataset.py ──> dataset.jsonl ──> train.py ──> model artifac
         (seeded)            (committed)     (comments)    (git-ignored)
 ```
 
-- Most dataset generators use a **fixed seed**. The MiniLM-L6 and BGE generators reproduce their committed files exactly; the FunctionGemma and Qwen generators can currently emit a different snapshot than the committed files (see the root README's reproducibility notes).
+- Dataset generators use a **fixed seed**. `miniLM-L6`, `bge-rag`, `FunctionGemma` (after `fix_dataset.py`), and `qwen-0.5b-lora` reproduce their committed files exactly.
 - Training scripts are **self-documenting**: config at the top, comments where
   the *why* matters, and a sanity-check or eval at the end.
 - Model weights are **git-ignored**; the repo ships scripts + datasets, not

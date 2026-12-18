@@ -156,14 +156,14 @@ The MiniLM README says to expect >95% validation accuracy. That is an **expectat
 | `whisper-asr` | Loaded from HF (`librispeech_asr`, split `train.clean.100`) at train time | `python train_whisper.py` | `python transcribe.py path/to/audio.wav` | No local generator |
 | `distilbert-emotion` | Loaded from HF (`dair-ai/emotion`) at train time | `python train.py` | `python predict.py "I feel so lonely today"` | No local generator |
 | `miniLM-L6` | `python generate_dataset.py` | `python train_minilm.py` | `python inference.py "open vscode please"` | Reproduces committed files byte-for-byte |
-| `FunctionGemma` | `python generate_dataset.py` then `python fix_dataset.py` | `python train.py` | Training ends with an exact-match generation eval and `metrics.json` | **Mismatch:** generator currently emits 523 rows (41 each for `send_email`, `get_tasks`, `read_emails`); committed canonical file has 520 rows (40 per tool) |
+| `FunctionGemma` | `python generate_dataset.py` then `python fix_dataset.py` | `python train.py` | Training ends with an exact-match generation eval and `metrics.json` | Reproduces the committed 520-row canonical file byte-for-byte (40 per tool) |
 | `llama-3.2-3B` | Dataset is committed (`dataset/combined_dataset.json`, JSON Lines content) | `python train.py` (smoke test: `MAX_STEPS=1 python train.py`) | `python demo.py` (Gradio on `127.0.0.1:7860`) | No generator script |
-| `qwen-0.5b-lora` | `python generate_dataset.py` | `python train.py` (smoke test: `MAX_STEPS=1 python train.py`) | `python chat.py "explain what a tensor is in simple words"` | **Not deterministic across processes:** variants are sampled from a Python `set`, so re-running can change row order and phrasing (104 rows either way) |
+| `qwen-0.5b-lora` | `python generate_dataset.py` | `python train.py` (smoke test: `MAX_STEPS=1 python train.py`) | `python chat.py "explain what a tensor is in simple words"` | Reproduces committed `dataset.jsonl` byte-for-byte (104 rows; stable across `PYTHONHASHSEED` values) |
 | `bge-rag` | `python generate_dataset.py` | `python train_embeddings.py` | `python retrieval_demo.py "how do i free up vram when training a lora"` | Reproduces committed `passages.json` and `qa_pairs.json` exactly |
 
 Notes:
 
-- The committed dataset files are the snapshots the training scripts read. The generators exist so you can modify and regenerate datasets; only MiniLM-L6 and BGE currently regenerate their committed files exactly.
+- The committed dataset files are the snapshots the training scripts read. All four local generators (`miniLM-L6`, `FunctionGemma`, `qwen-0.5b-lora`, `bge-rag`) reproduce their committed files byte-for-byte.
 - `FunctionGemma/functiongemma_dataset_original.jsonl` is raw generator output; `fix_dataset.py` rewrites the developer schema and `send_email` arguments to the production tool schemas and writes `functiongemma_dataset.jsonl`, which `train.py` reads.
 - `llama-3.2-3B/dataset/combined_dataset.json` has a `.json` extension but contains JSON Lines (one object per line). The LoRA adapter directory contains config and tokenizer files only; adapter weights are git-ignored and produced by training.
 
@@ -228,7 +228,7 @@ The `llama-3.2-3B` project fine-tunes a support-companion model for people who m
 
 - **No committed measurements.** All accuracy/WER/VRAM figures are expectations or estimates, not results measured on a recorded run.
 - **No end-to-end pipeline runner.** The seven projects are independent; connecting them is still on the roadmap.
-- **Dataset snapshot drift.** `FunctionGemma/generate_dataset.py` currently emits 523 rows while the committed canonical file has 520; `qwen-0.5b-lora/generate_dataset.py` depends on Python set iteration order, so regenerated files differ between processes. Both are known issues to fix in the generators.
+- **Dataset generators:** all four local generators (`miniLM-L6`, `FunctionGemma`, `bge-rag`, `qwen-0.5b-lora`) reproduce their committed dataset files exactly. `FunctionGemma` runs `generate_dataset.py` then `fix_dataset.py`; the canonical output is 520 rows (40 per tool).
 - **Heavy GPU requirements for LLM projects.** `llama-3.2-3B` and `qwen-0.5b-lora` rely on Unsloth 4-bit loading and CUDA. `uv sync` is Windows + CUDA targeted.
 - **Base model licenses vary.** Gemma, Llama, Qwen, Whisper, MiniLM, BGE, and DistilBERT have their own terms; check each model card before commercial use.
 
@@ -241,7 +241,7 @@ The `llama-3.2-3B` project fine-tunes a support-companion model for people who m
 - [x] Emotional state stage (`distilbert-emotion`)
 - [x] Lightweight chat fallback (`qwen-0.5b-lora`)
 - [x] Grounded retrieval (`bge-rag`)
-- [ ] Fix FunctionGemma and Qwen generator determinism
+- [x] Fix FunctionGemma and Qwen generator determinism
 - [ ] Commit measured evaluation results from a reproducible run
 - [ ] End-to-end pipeline orchestration script
 - [ ] ONNX / quantization export for all models

@@ -114,14 +114,15 @@ exactly what the contrastive (InfoNCE) objective needs.
 ## Reproducibility
 
 The generator scripts (`miniLM-L6`, `FunctionGemma`, `qwen-0.5b-lora`,
-`bge-rag`) call `random.seed(...)` with fixed seeds. Verified behavior:
+`bge-rag`) call `random.seed(...)` with fixed seeds and sort any set-derived
+candidate lists. Verified behavior:
 
-- `miniLM-L6` and `bge-rag`: re-running reproduces the committed files exactly.
-- `FunctionGemma`: the committed canonical file has 520 rows (40 per tool), but
-the generator currently emits 523 rows (41 entries each for `send_email`,
-`get_tasks`, and `read_emails`), so a fresh run differs from the committed file.
-- `qwen-0.5b-lora`: paraphrase candidates are sampled from a Python `set`, so
-row order and phrasing can change between processes (104 rows either way).
+- All four local generators reproduce their committed dataset files
+  byte-for-byte.
+- `FunctionGemma` runs `generate_dataset.py` then `fix_dataset.py`; the
+  canonical output has 520 rows (40 per tool).
+- `qwen-0.5b-lora` sorts paraphrase candidates before sampling, so output is
+  stable across processes and `PYTHONHASHSEED` values (104 rows).
 
 The committed dataset files are the snapshots the training scripts read; the
 generators exist so you can tweak and regenerate. See the root README for the

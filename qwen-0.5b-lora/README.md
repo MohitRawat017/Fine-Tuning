@@ -29,7 +29,7 @@ learns to respond to rephrasings, not just memorized prompts.
 python generate_dataset.py   # → dataset.jsonl (104 rows)
 ```
 
-> **Known issue:** variants are sampled from a Python `set`, so re-running the generator in a different process can change row order and phrasing. The committed 104-row `dataset.jsonl` is the training snapshot; it is not byte-reproducible until the generator sorts its candidate list.
+> **Reproducibility:** paraphrase candidates are sorted before sampling, so re-running the generator reproduces the committed 104-row `dataset.jsonl` byte-for-byte across processes and `PYTHONHASHSEED` values.
 
 ## Training
 
