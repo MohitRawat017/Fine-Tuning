@@ -10,7 +10,7 @@ query is — the "understand it" stage of the pipeline.
 | Task | Text → intent (casual / productivity / system / research / communication) |
 | Technique | Full fine-tune + mean pooling + classification head |
 | Dataset | 400 hand-crafted queries (80 per intent) |
-| VRAM | ~2 GB (tiny model) |
+| VRAM | ~2 GB (estimate, not measured) |
 
 ---
 
@@ -48,8 +48,13 @@ Details worth knowing:
 - Saves the **best checkpoint by validation accuracy** to `tsuzi_intent_model.pt`
   (git-ignored) and the tokenizer to `tsuzi_tokenizer/`.
 
-Expect **>95% validation accuracy** after 5 epochs — the intents are quite
-distinct.
+Expected validation accuracy is **>95%** after 5 epochs — the intents are quite
+distinct. This is an expectation, not a measured result recorded in the repo;
+`train_minilm.py` prints validation accuracy, average confidence, and a
+classification report when you run it.
+
+The training and inference scripts use CUDA when available and otherwise run on
+CPU (`torch.device("cuda" if torch.cuda.is_available() else "cpu")`).
 
 ## Inference
 

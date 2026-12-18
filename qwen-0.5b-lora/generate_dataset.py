@@ -57,7 +57,7 @@ def paraphrases(instruction):
     # Question forms
     variants.add(f"how do i {lowered}" if not lowered.startswith(("how", "what", "why", "when", "who", "where", "write", "invent", "give", "suggest", "tell", "explain", "any", "i ")) else lowered)
 
-    return list(variants)
+    return sorted(variants)
 
 
 def generate_dataset(seed=42, variants_per_example=4):

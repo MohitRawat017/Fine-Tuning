@@ -6,11 +6,11 @@ edge deployment of the voice assistant's response stage.
 
 | | |
 |---|---|
-| Base model | `Qwen/Qwen2.5-0.5B-Instruct` (494M) |
+| Base model | `Qwen/Qwen2.5-0.5B-Instruct` (494M); `train.py` loads the 4-bit build `unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit` by default |
 | Task | Text → chat reply |
 | Technique | LoRA (`r=16`, `alpha=32`) via Unsloth |
-| Dataset | ~100 generated instruction→reply pairs (paraphrase-augmented) |
-| VRAM | ~4 GB |
+| Dataset | 104 generated instruction→reply pairs (26 base prompts × 4 variants) |
+| VRAM | ~4 GB (estimate, not measured) |
 
 This project mirrors the `llama-3.2-3B` recipe almost 1:1 — the point is to show
 **how portable an Unsloth LoRA pipeline is across model families**. If you can
@@ -26,8 +26,10 @@ paraphrasing — each answer is asked 3–4 different ways, so the fine-tune
 learns to respond to rephrasings, not just memorized prompts.
 
 ```bash
-python generate_dataset.py   # → dataset.jsonl (reproducible)
+python generate_dataset.py   # → dataset.jsonl (104 rows)
 ```
+
+> **Reproducibility:** paraphrase candidates are sorted before sampling, so re-running the generator reproduces the committed 104-row `dataset.jsonl` byte-for-byte across processes and `PYTHONHASHSEED` values.
 
 ## Training
 
@@ -54,11 +56,13 @@ python chat.py "explain what a tensor is in simple words"
 Loads the saved `lora_adapter/` and chats with you. Use `--model` to point at a
 different checkpoint.
 
-## Expected Behavior
+## Expected Behavior (not measured in this repository)
 
-0.5B is a *small* model — after LoRA fine-tuning it handles the fine-tune domain
-(short, friendly answers) well, but don't expect GPT-4-level reasoning. That's
-exactly why it's a good **fallback**: it's cheap, fast, and private.
+0.5B is a *small* model — after LoRA fine-tuning it is expected to handle the
+fine-tune domain (short, friendly answers), not GPT-4-level reasoning. That's
+why it serves as a **fallback**: small, fast, and private. Note that `train.py`
+trains on all 104 rows without a held-out evaluation split and prints a sanity-check
+generation rather than numeric metrics.
 
 ---
 

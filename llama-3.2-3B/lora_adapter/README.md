@@ -17,9 +17,7 @@ tags:
 A LoRA adapter fine-tuned on top of **Llama 3.2 3B Instruct** (4-bit) to produce
 warm, empathetic, non-judgmental replies for supportive conversations.
 
-This folder contains **only the adapter weights** (~50–100 MB). To use it you
-load the base model from Hugging Face and apply this adapter — see the
-[project README](../README.md) for the exact commands and the Gradio demo.
+This folder contains the LoRA **adapter configuration and tokenizer files** only. The adapter weight files are git-ignored; run [`train.py`](../train.py) to produce them. To use the adapter, load the base model from Hugging Face and apply the adapter — see the [project README](../README.md) for the exact commands and the Gradio demo.
 
 ## Model Details
 
@@ -56,10 +54,11 @@ for research/educational purposes; see the provenance and ethics note in
 
 ## Evaluation
 
-The training run evaluates validation loss every 50 steps. For real-world
+The training run evaluates validation loss every 50 steps. No measured
+validation-loss values are committed to this repository. For real-world
 quality assessment, use the manual red-team checklist — automated metrics are
 insufficient for a mental-health-facing model.
 
 ## Contact
 
-Part of the [Fine-Tuning Playground](https://github.com/<your-username>/fine-tuning) repository.
+Part of the [Fine-Tuning Playground](https://github.com/MohitRawat017/Fine-Tuning) repository.

@@ -10,8 +10,8 @@ tiny document collection.
 | Base model | `BAAI/bge-small-en-v1.5` (33M) |
 | Task | Sentence embedding → dense retrieval |
 | Technique | Contrastive fine-tune (mean pooling + InfoNCE loss) |
-| Dataset | Generated passage/question pairs |
-| VRAM | ~2 GB |
+| Dataset | Generated passage/question pairs (6 passages, 14 pairs) |
+| VRAM | ~2 GB (estimate, not measured) |
 
 This is the "ground your answers in your own documents" stage: the assistant can
 answer questions *from your docs* instead of hallucinating from memory.
@@ -44,7 +44,9 @@ The script:
 3. Saves the fine-tuned encoder to `bge-ft/`.
 
 No GPU needed for a demo-scale run (the model is tiny), but CUDA is used when
-available.
+available. Note that `train_embeddings.py` trains on all 14 pairs without a
+held-out evaluation split and no measured retrieval metrics are committed to this
+repository.
 
 ## Retrieval Demo
 

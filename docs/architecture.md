@@ -33,8 +33,7 @@ replace independently.
 
 ### Why split the pipeline?
 
-- **Each stage is small enough to fine-tune on a consumer GPU.** The largest
-  project (Llama 3.2 3B) needs ~8 GB; everything else fits in 2–6 GB.
+- **Each stage is small enough to fine-tune on a consumer GPU.** Based on recipe estimates (not benchmarked here), the largest project (Llama 3.2 3B) targets ~8 GB VRAM and the rest target ~2–6 GB.
 - **Stages are independently testable.** The intent router has its own eval set;
   the function caller has an exact-match eval; Whisper reports WER.
 - **Real systems are layered.** A production voice assistant *would* have a
@@ -50,8 +49,7 @@ generate_dataset.py ──> dataset.jsonl ──> train.py ──> model artifac
         (seeded)            (committed)     (comments)    (git-ignored)
 ```
 
-- Dataset generators are **deterministic** (fixed seed) — the committed dataset
-  can always be reproduced.
+- Dataset generators use a **fixed seed**. `miniLM-L6`, `bge-rag`, `FunctionGemma` (after `fix_dataset.py`), and `qwen-0.5b-lora` reproduce their committed files exactly.
 - Training scripts are **self-documenting**: config at the top, comments where
   the *why* matters, and a sanity-check or eval at the end.
 - Model weights are **git-ignored**; the repo ships scripts + datasets, not
