@@ -120,9 +120,18 @@ candidate lists. Verified behavior:
 - All four local generators reproduce their committed dataset files
   byte-for-byte.
 - `FunctionGemma` runs `generate_dataset.py` then `fix_dataset.py`; the
-  canonical output has 520 rows (40 per tool).
-- `qwen-0.5b-lora` sorts paraphrase candidates before sampling, so output is
-  stable across processes and `PYTHONHASHSEED` values (104 rows).
+  canonical output has 520 rows (40 per tool) with zero duplicate queries.
+- `miniLM-L6` (400 rows), `qwen-0.5b-lora` (104 rows, stable across
+  `PYTHONHASHSEED` values), and `bge-rag` (6 passages, 14 QA pairs) each have
+  zero duplicate entries.
+- `llama-3.2-3B/dataset/combined_dataset.json` has 3,512 rows across 995
+  unique contexts, including 4 empty-response rows (filtered by `train.py`) and
+  760 exact duplicate `(Context, Response)` pairs; because `train.py` groups by
+  `Context` before the 90/10 split (`895` train / `100` eval contexts ->
+  `3,192` / `316` rows), train/eval context and row overlap is zero.
+
+Run `python -m unittest discover -s tests -v` from the repo root to verify all
+counts, schemas, split isolation, and generator determinism offline.
 
 The committed dataset files are the snapshots the training scripts read; the
 generators exist so you can tweak and regenerate. See the root README for the

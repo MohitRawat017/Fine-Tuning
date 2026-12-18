@@ -33,8 +33,7 @@ replace independently.
 
 ### Why split the pipeline?
 
-- **Each stage is small enough to fine-tune on a consumer GPU.** The largest
-  project (Llama 3.2 3B) needs ~8 GB; everything else fits in 2–6 GB.
+- **Each stage is small enough to fine-tune on a consumer GPU.** Based on recipe estimates (not benchmarked here), the largest project (Llama 3.2 3B) targets ~8 GB VRAM and the rest target ~2–6 GB.
 - **Stages are independently testable.** The intent router has its own eval set;
   the function caller has an exact-match eval; Whisper reports WER.
 - **Real systems are layered.** A production voice assistant *would* have a

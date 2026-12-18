@@ -151,6 +151,8 @@ The MiniLM README says to expect >95% validation accuracy. That is an **expectat
 
 ## Dataset generators and inference commands
 
+Run each project's generator, training, and inference commands from inside its project folder (for example, `cd FunctionGemma`):
+
 | Project | Dataset generation | Training | Inference / demo | Reproducibility check (verified) |
 |---|---|---|---|---|
 | `whisper-asr` | Loaded from HF (`librispeech_asr`, split `train.clean.100`) at train time | `python train_whisper.py` | `python transcribe.py path/to/audio.wav` | No local generator |
@@ -228,7 +230,8 @@ The `llama-3.2-3B` project fine-tunes a support-companion model for people who m
 
 - **No committed measurements.** All accuracy/WER/VRAM figures are expectations or estimates, not results measured on a recorded run.
 - **No end-to-end pipeline runner.** The seven projects are independent; connecting them is still on the roadmap.
-- **Dataset generators:** all four local generators (`miniLM-L6`, `FunctionGemma`, `bge-rag`, `qwen-0.5b-lora`) reproduce their committed dataset files exactly. `FunctionGemma` runs `generate_dataset.py` then `fix_dataset.py`; the canonical output is 520 rows (40 per tool).
+- **Dataset generators and integrity checks:** all four local generators (`miniLM-L6`, `FunctionGemma`, `bge-rag`, `qwen-0.5b-lora`) reproduce their committed dataset files byte-for-byte. Run `python -m unittest discover -s tests -v` (standard library only; no PyTorch/GPU required) to verify dataset schemas, counts, zero train/eval overlap, and generator determinism offline.
+- **Duplicate/split notes:** `miniLM-L6`, `FunctionGemma`, `qwen-0.5b-lora`, and `bge-rag` contain zero duplicate rows. `llama-3.2-3B/dataset/combined_dataset.json` contains 4 empty-response rows (dropped at load time) and 760 exact duplicate `(Context, Response)` pairs across 995 unique contexts; `train.py` groups by `Context` before the 90/10 split, preventing train/eval overlap. `qwen-0.5b-lora` and `bge-rag` train on all committed rows without a held-out evaluation split.
 - **Heavy GPU requirements for LLM projects.** `llama-3.2-3B` and `qwen-0.5b-lora` rely on Unsloth 4-bit loading and CUDA. `uv sync` is Windows + CUDA targeted.
 - **Base model licenses vary.** Gemma, Llama, Qwen, Whisper, MiniLM, BGE, and DistilBERT have their own terms; check each model card before commercial use.
 

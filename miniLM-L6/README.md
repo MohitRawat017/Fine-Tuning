@@ -10,7 +10,7 @@ query is — the "understand it" stage of the pipeline.
 | Task | Text → intent (casual / productivity / system / research / communication) |
 | Technique | Full fine-tune + mean pooling + classification head |
 | Dataset | 400 hand-crafted queries (80 per intent) |
-| VRAM | ~2 GB (tiny model) |
+| VRAM | ~2 GB (estimate, not measured) |
 
 ---
 

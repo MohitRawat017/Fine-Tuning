@@ -12,7 +12,7 @@ microphone input.
 | Task | Speech → Text |
 | Technique | Full Seq2Seq fine-tune (encoder + decoder) |
 | Dataset | LibriSpeech clean subset (see below) |
-| VRAM | ~4 GB |
+| VRAM | ~4 GB (estimate, not measured) |
 
 ---
 

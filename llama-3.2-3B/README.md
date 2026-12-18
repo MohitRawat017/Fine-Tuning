@@ -12,7 +12,7 @@ non-judgmental replies for users who may be experiencing depression — the
 | Task | Text → empathetic reply |
 | Technique | LoRA (`r=16`, `alpha=32`) via **Unsloth** |
 | Dataset | 3,512 context → response pairs across 995 unique contexts |
-| VRAM | ~8 GB (4-bit + gradient checkpointing) |
+| VRAM | ~8 GB (estimate, not measured; 4-bit + gradient checkpointing) |
 
 ---
 
@@ -22,7 +22,7 @@ non-judgmental replies for users who may be experiencing depression — the
 message and a supportive reply. Despite the `.json` extension, the file is
 JSON Lines (one object per line). Highlights of the preprocessing in `train.py`:
 
-- **Empty-response rows are dropped** (blank assistant turns break training).
+- **Empty-response and duplicate notes:** 4 rows with empty responses are dropped at load time (leaving 3,508 rows). The committed file contains 760 exact duplicate `(Context, Response)` pairs across 995 unique contexts; because `train.py` groups by `Context` before the 90/10 split (895 train / 100 eval contexts -> 3,192 / 316 rows), train/eval overlap is zero.
 - **Context-aware 90/10 split** — rows are grouped by unique context *before*
   splitting, so the eval set only contains situations the model has never seen.
   A naive row-level split would leak the same context into both sets and flatter

@@ -11,7 +11,7 @@ model: knowing the user's emotional state lets the assistant adapt its tone.
 | Task | Text → emotion (6 classes) |
 | Technique | Classification head (pooler output) |
 | Dataset | `dair-ai/emotion` (20k tweets, 6 emotions) |
-| VRAM | ~2 GB |
+| VRAM | ~2 GB (estimate, not measured) |
 
 Emotion classes: `sadness, joy, love, anger, fear, surprise`.
 
