@@ -204,7 +204,7 @@ def generate_dataset(seed=42):
     
     # get_tasks - 40 examples (no args)
     get_tasks_data = [
-        "show my tasks", "what are my todos", "list my tasks please",
+        "what are my todos", "list my tasks please",
         "show me what I need to do", "what's on my task list", "display my todos",
         "tell me my pending tasks", "what tasks do I have", "show pending items",
         "list all my todos", "what's my task list looking like", "view my tasks",
@@ -524,7 +524,6 @@ def generate_dataset(seed=42):
     
     # send_email - 40 examples
     send_email_data = [
-        ("send email to john", {"recipient": "john"}),
         ("email sarah about the meeting", {"recipient": "sarah", "subject": "about the meeting"}),
         ("send a mail to my boss", {"recipient": "my boss"}),
         ("compose an email to the team", {"recipient": "the team"}),
@@ -571,7 +570,7 @@ def generate_dataset(seed=42):
     
     # read_emails - 40 examples (no args)
     read_emails_data = [
-        "check my emails", "read my latest mail", "show my inbox",
+        "read my latest mail", "show my inbox",
         "read unread messages", "show new emails", "check inbox",
         "read latest email", "show my mail", "read emails from boss",
         "check for new messages", "show unread emails", "read morning mail",
