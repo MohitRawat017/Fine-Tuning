@@ -14,14 +14,16 @@ model) to turn natural-language voice queries into **structured tool calls** —
 | Task | Text → tool call (JSON) |
 | Technique | LoRA (`r=8`, `alpha=16`) |
 | Dataset | 520 hand-written examples across **13 tools** (40 each) |
-| VRAM | ~6 GB (4-bit quantized base) |
+| VRAM | ~6 GB (estimate; the script uses PEFT LoRA without 4-bit quantization) |
 
 ---
 
 ## The Dataset
 
-`generate_dataset.py` produces 520 deterministic examples covering 4 categories
-and 13 tools:
+The committed `functiongemma_dataset.jsonl` has 520 examples covering 4
+categories and 13 tools. The source generator is seeded, but a **known issue**
+means it currently emits 523 rows (41 entries each for `send_email`,
+`get_tasks`, and `read_emails`); see the note below the two-dataset table.
 
 | Category | Tools |
 |---|---|
@@ -45,9 +47,15 @@ The generator intentionally writes the `*_original` name so you never clobber
 the canonical file. Regenerate and fix like this:
 
 ```bash
-python generate_dataset.py      # → functiongemma_dataset_original.jsonl
+python generate_dataset.py      # → functiongemma_dataset_original.jsonl (+ .json)
 python fix_dataset.py           # → functiongemma_dataset.jsonl (canonical)
 ```
+
+> **Known generator issue:** running both commands today produces 523 rows, not
+the 520 in the committed canonical file. The committed file is the dataset
+`train.py` reads; regenerate only if you intend to accept the 523-row version.
+The generated `functiongemma_dataset_original.json` is not listed in
+the repo's existing files and is untracked.
 
 ---
 
@@ -78,9 +86,12 @@ Outputs land in `fg_finetuned_ckpt/` (git-ignored).
 ### What to expect
 
 On the 90/10 split, the base model already handles well-formed queries; the
-fine-tune improves accuracy on casual/typo'd variants and teaches the corrected
-`send_email(subject, body)` / `read_emails(count?, filter_type?)` signatures.
-Exact-match on the generation eval is the headline metric — aim for **>90%**.
+fine-tune is designed to improve accuracy on casual/typo'd variants and teach
+the corrected `send_email(subject, body)` /
+`read_emails(count?, filter_type?)` signatures. Exact-match on the generation
+eval is the headline metric — the target is **>90%**. This is an expected
+target, not a measured result committed to this repository; `train.py` writes
+the measured values to `metrics.json` next to the checkpoint when you run it.
 
 ---
 

@@ -6,10 +6,10 @@ edge deployment of the voice assistant's response stage.
 
 | | |
 |---|---|
-| Base model | `Qwen/Qwen2.5-0.5B-Instruct` (494M) |
+| Base model | `Qwen/Qwen2.5-0.5B-Instruct` (494M); `train.py` loads the 4-bit build `unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit` by default |
 | Task | Text → chat reply |
 | Technique | LoRA (`r=16`, `alpha=32`) via Unsloth |
-| Dataset | ~100 generated instruction→reply pairs (paraphrase-augmented) |
+| Dataset | 104 generated instruction→reply pairs (26 base prompts × 4 variants) |
 | VRAM | ~4 GB |
 
 This project mirrors the `llama-3.2-3B` recipe almost 1:1 — the point is to show
@@ -26,8 +26,10 @@ paraphrasing — each answer is asked 3–4 different ways, so the fine-tune
 learns to respond to rephrasings, not just memorized prompts.
 
 ```bash
-python generate_dataset.py   # → dataset.jsonl (reproducible)
+python generate_dataset.py   # → dataset.jsonl (104 rows)
 ```
+
+> **Known issue:** variants are sampled from a Python `set`, so re-running the generator in a different process can change row order and phrasing. The committed 104-row `dataset.jsonl` is the training snapshot; it is not byte-reproducible until the generator sorts its candidate list.
 
 ## Training
 

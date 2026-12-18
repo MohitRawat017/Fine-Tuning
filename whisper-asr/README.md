@@ -21,8 +21,8 @@ microphone input.
 This project fine-tunes on **LibriSpeech**, loaded on the fly from Hugging Face
 via the `datasets` library — no manual download needed:
 
-- `train-clean-100` (a slice, ~10 hours) for training
-- `test-clean` for evaluation
+- `train-clean-100` for training — the script slices the first 1,000 samples by default (`MAX_TRAIN_SAMPLES=1000`; raise it to use more)
+- `test-clean` for evaluation — first 300 samples by default (`MAX_EVAL_SAMPLES=300`) for WER
 
 If you have your own audio (e.g. voice-assistant recordings), swap
 `load_dataset` in `train_whisper.py` for your own loader — the rest of the
@@ -45,12 +45,14 @@ The script:
 4. Trains with the `Seq2SeqTrainer` from `transformers`, evaluating **WER** on
    the test split after training.
 
-### Expected results
+### Expected results (not measured in this repository)
 
 `whisper-tiny` is the smallest Whisper — the goal here is a **working
-end-to-end recipe**, not SOTA. Expect WER around **15–25%** on `test-clean`
-after fine-tuning; upgrading to `whisper-small`/`whisper-base` is a one-line
-change (`MODEL_NAME`) and drops WER dramatically.
+end-to-end recipe**, not SOTA. Expect WER around **15–25%** on the `test-clean`
+slice after fine-tuning; this is an expectation, not a result recorded in the
+repo. The training script prints the measured WER when you run it. Upgrading to
+`whisper-small`/`whisper-base` is a one-line change (`MODEL_NAME`) and should
+lower WER substantially.
 
 ## Inference
 

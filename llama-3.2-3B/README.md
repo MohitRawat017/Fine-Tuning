@@ -18,8 +18,9 @@ non-judgmental replies for users who may be experiencing depression — the
 
 ## The Dataset
 
-`dataset/combined_dataset.jsonl` contains `{Context, Response}` pairs: a user's
-message and a supportive reply. Highlights of the preprocessing in `train.py`:
+`dataset/combined_dataset.json` contains `{Context, Response}` pairs: a user's
+message and a supportive reply. Despite the `.json` extension, the file is
+JSON Lines (one object per line). Highlights of the preprocessing in `train.py`:
 
 - **Empty-response rows are dropped** (blank assistant turns break training).
 - **Context-aware 90/10 split** — rows are grouped by unique context *before*

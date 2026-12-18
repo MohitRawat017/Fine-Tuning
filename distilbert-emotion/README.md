@@ -40,11 +40,13 @@ The script:
    accuracy.
 3. Trains with the HF `Trainer` and reports **accuracy + F1** on the test set.
 
-### Expected results
+### Expected results (not measured in this repository)
 
 With a frozen encoder: **~85–88%** test accuracy. With full fine-tuning:
-**~90%+**. This is a classic "head-only vs full fine-tune" comparison — both
-configs are one flag apart.
+**~90%+**. These are expectations, not results recorded in the repo; the
+training script prints the measured accuracy and weighted F1 on the test split
+when you run it. This is a classic "head-only vs full fine-tune" comparison —
+both configs are one flag apart.
 
 ## Inference
 
